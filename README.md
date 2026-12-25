@@ -4,6 +4,11 @@ A cross-platform React Native application integrating the MiniAiLive Face SDK th
 
 The application provides an integrated interface for face enrollment, recognition, liveness detection and facial attribute analysis, with native Android SDK support and an iOS-ready application.
 
+## Quick start
+
+- [ ] Download the [Latest Full Code SDK (recommended)](https://drive.google.com/file/d/1FpK2SqAYVtR1jB853rHr_GwKARtYnpId/view?usp=sharing).
+- [ ] Download the [Latest APK (recommended)](https://drive.google.com/file/d/1HxHGURBHaBuZTRYOYpdBfQOzyESkokZd/view?usp=drive_link).
+
 ## Overview
 
 | Component | Details |
