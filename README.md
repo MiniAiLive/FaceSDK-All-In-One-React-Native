@@ -1,167 +1,185 @@
-# MiniAiLive Face Attributes SDK — Flutter
+# MiniAiLive Face SDK — React Native
 
-A cross-platform Flutter application integrating the MiniAiLive Face SDK for facial attribute analysis. It provides a unified Dart interface and native Android SDK integration.
+A cross-platform React Native application integrating the MiniAiLive Face SDK through React Native's New Architecture and Turbo Native Modules.
 
-## Features
+The application provides an integrated interface for face enrollment, recognition, liveness detection and facial attribute analysis, with native Android SDK support and an iOS-ready application.
 
-- Age estimation and gender recognition
-- Facial emotion recognition
-- Face mask and facial occlusion detection
-- Eye openness detection
-- Head pose estimation
-- 68-point facial landmark detection
-- License status and device code settings
-
-## Technology Stack
+## Overview
 
 | Component | Details |
 |---|---|
-| Framework | Flutter / Dart |
-| Android | Kotlin / Android AAR |
-| iOS | Flutter, iOS 13+ |
-| Android package ID | `com.miniai.face.attributes` |
-| SDK bridge | Native platform integration |
+| Framework | React Native 0.89 |
+| Architecture | React Native New Architecture |
+| Native integration | Turbo Native Module |
+| Android package ID | `com.miniai.recognition.test` |
+| iOS bundle ID | `com.miniai.recognition.test` |
+| Node.js | 22.11 or newer |
+| Face engine | Android native SDK (AAR) |
 
-## Project Structure
+## Features
+
+### Face Enrollment
+
+- Enroll people using the in-app camera or image gallery.
+- Remove individual enrolled people or clear the enrollment list.
+
+### Face Recognition
+
+- Capture an image or select one from the gallery.
+- Detect and compare faces against enrolled people.
+
+### Liveness Detection
+
+- Perform live-camera liveness checks.
+- Average consecutive frames before comparing against the configured liveness score.
+
+### Face Attributes
+
+- Age estimation and gender recognition
+- Facial emotion recognition
+- Face mask detection
+- Eye openness detection
+- Head pose estimation
+- Facial occlusion detection
+- 68-point facial landmark detection
+
+## Configuration
+
+The default recognition and liveness settings are:
+
+| Setting | Default value |
+|---|---:|
+| Face match score | 0.7643 |
+| Liveness score | 0.70 |
+| Frames per liveness check | 10 |
+
+These values are configurable in the application settings. Feature configuration is defined in:
 
 ```text
-.
-├── android/
-│   └── app/
-│       ├── libs/                       # Android SDK AAR
-│       └── src/main/kotlin/com/miniai/recognition/test/
-│           ├── FaceBridge.kt           # Native SDK bridge
-│           └── BuiltInLicense.kt      # License configuration
-├── ios/
-│   └── Runner/
-│       └── AppDelegate.swift
-├── lib/
-│   └── product.dart                   # Product features and UI settings
-├── assets/
-│   ├── images/
-│   └── icons/
-└── pubspec.yaml
+src/product.ts
 ```
 
 ## Getting Started
 
 ### Prerequisites
 
-- Flutter SDK and Dart
-- Android Studio or another Flutter-compatible IDE
-- Android SDK for Android builds
-- macOS and Xcode for iOS builds
+- Node.js 22.11 or newer
+- npm
+- Android Studio and Android SDK for Android development
+- A physical Android device or emulator
+- macOS, Xcode and CocoaPods for iOS development
 - A valid MiniAiLive SDK license
 
 ### Installation
 
-Clone this repository:
+Clone the repository and install dependencies:
 
 ```bash
 git clone <repository-url>
 cd <repository-directory>
+npm install
 ```
 
-Install dependencies:
+## Android
 
-```bash
-flutter pub get
-```
+### Run the Application
 
 Connect an Android device or start an emulator, then run:
 
 ```bash
-flutter run
-```
-
-## Android Integration
-
-The Android face engine is provided as an AAR library in:
-
-```text
-android/app/libs/
-```
-
-The native bridge is implemented in:
-
-```text
-android/app/src/main/kotlin/com/miniai/recognition/test/FaceBridge.kt
+npm run android
 ```
 
 ### Build a Release APK
 
-```bash
-flutter build apk --release
+**Windows:**
+
+```powershell
+cd android
+gradlew.bat assembleRelease
 ```
 
-The generated APK is available at:
+**macOS / Linux:**
+
+```bash
+cd android
+./gradlew assembleRelease
+```
+
+The generated APK is located at:
 
 ```text
-build/app/outputs/flutter-apk/app-release.apk
+android/app/build/outputs/apk/release/app-release.apk
 ```
 
-The existing configuration signs the APK with a local debug key for direct installation. Before distributing a production build, configure your own release signing key.
+The current release configuration uses the debug signing key for direct installation. Configure your own production signing key before publishing to Google Play.
 
-To generate an Android App Bundle for Google Play:
+## Native SDK Integration
+
+The Android SDK is connected to React Native through the `NativeMiniAiLive` Turbo Native Module.
+
+| Component | File |
+|---|---|
+| TypeScript specification | `specs/NativeMiniAiLive.ts` |
+| Android native implementation | `android/app/src/main/java/com/miniai/recognition/test/MiniAiLiveModule.kt` |
+| Android license configuration | `android/app/src/main/java/com/miniai/recognition/test/BuiltInLicense.kt` |
+
+## iOS
+
+### Installation and Run
+
+On macOS, install the native dependencies:
 
 ```bash
-flutter build appbundle --release
+cd ios
+bundle install
+bundle exec pod install
+cd ..
+npm run ios
 ```
 
-## iOS Support
+### Current SDK Support
 
-The `ios/` directory contains a Flutter iOS project configured for iOS 13 and later.
+The iOS application supports the user interface, camera and gallery. However, the face engine currently uses an Android AAR and cannot run on iOS.
 
-**Important:** The current face engine is an Android AAR and is not available on iOS. The iOS application can run its interface, camera and gallery, but face analysis requires integration of the MiniAiLive iOS SDK into `ios/Runner/AppDelegate.swift`.
+To enable face recognition, liveness detection and attribute analysis on iOS, integrate the MiniAiLive iOS SDK and implement the corresponding `NativeMiniAiLive` native module.
 
-To build the iOS application on a Mac:
-
-```bash
-flutter build ipa
-```
-
-Alternatively:
-
-1. Open `ios/Runner.xcworkspace` in Xcode.
-2. Configure your Apple Developer Team under **Signing & Capabilities**.
-3. Connect an iPhone or configure a distribution target.
-4. Select **Product → Archive**.
-
-The existing iOS bundle identifier is `com.miniai.recognition.test`.
+**Current status:** Android native face-engine integration; iOS interface and platform integration ready for the native face SDK.
 
 ## License Configuration
 
-The Android license is configured in:
+The Android SDK license is configured in:
 
 ```text
-android/app/src/main/kotlin/com/miniai/recognition/test/BuiltInLicense.kt
+android/app/src/main/java/com/miniai/recognition/test/BuiltInLicense.kt
 ```
 
-The MAI1 license key must be issued for the application's package ID:
+The MAI1 key must be issued for the Android application ID:
 
 ```text
-com.miniai.face.attributes
+com.miniai.recognition.test
 ```
 
-If your license is registered for a different application ID, request a matching key or update `applicationId` in:
+If your license was issued for a different package ID, request a new key or update the application ID in:
 
 ```text
-android/app/build.gradle.kts
+android/app/build.gradle
 ```
 
-**Security recommendation:** Avoid committing production license keys to a public repository. Use an appropriate secure configuration and distribution process.
+**Security recommendation:** Do not commit production SDK license keys to a public repository. Review your key management and distribution process before publishing.
 
-## Customization and Branding
+## Branding and Customization
 
 | Element | File | Specifications |
 |---|---|---|
 | Header logo | `assets/images/logo.png` | 512 × 512, transparent |
 | Hero image | `assets/images/hero.png` | 1080 × 624 |
-| Card icons | `assets/icons/*.png` | 96 × 96, transparent |
-| App icon | `android/app/src/main/res/mipmap-*` | Android launcher icons |
-| Colors, text and sizes | `lib/product.dart` | Flutter UI configuration |
+| Card icons | `assets/icons/*.png` | 96 × 96 |
+| Android app icon | `android/app/src/main/res/mipmap-*` | Launcher icons |
+| iOS app icon | `ios/MiniAiLiveFace/Images.xcassets/AppIcon.appiconset` | iOS app icon set |
+| Colors, text and sizes | `src/product.ts` | UI configuration |
 
-Available card icons include:
+Available card icons:
 
 - `people.png`
 - `identify.png`
@@ -172,15 +190,15 @@ Available card icons include:
 
 ## Production Checklist
 
-- [ ] Configure a valid SDK license for the application ID.
-- [ ] Configure production Android release signing.
-- [ ] Replace branding assets with your own.
-- [ ] Verify facial attribute detection on supported Android devices.
+- [ ] Configure a valid SDK license for the Android application ID.
+- [ ] Configure production Android signing.
+- [ ] Verify recognition and liveness settings against your requirements.
+- [ ] Test camera and gallery permissions on supported devices.
 - [ ] Integrate the native iOS SDK before enabling iOS face analysis.
-- [ ] Review license-key handling before publishing the source code.
-- [ ] Validate privacy disclosures and permissions before store distribution.
+- [ ] Replace default branding assets if required.
+- [ ] Review license-key handling and biometric data privacy before distribution.
 
-## License
+## Licensing
 
-This repository integrates the MiniAiLive SDK. SDK licensing and application source-code licensing should be reviewed separately before redistribution.
+The application integrates the MiniAiLive SDK. Review the applicable SDK license and application source-code license before redistributing or publishing this project.
 
