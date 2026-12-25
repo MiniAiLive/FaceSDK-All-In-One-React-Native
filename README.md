@@ -48,6 +48,35 @@ The application provides an integrated interface for face enrollment, recognitio
 - Facial occlusion detection
 - 68-point facial landmark detection
 
+## Screenshots
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center" width="33%">
+        <img width="100%" alt="MiniAiLive Face SDK Main UI" src="https://github.com/user-attachments/assets/94dbfaeb-f645-4fa4-a44e-fbf7bdf6f030" />
+      </td>
+      <td align="center" width="33%">
+        <img width="100%" alt="MiniAiLive Face SDK Screenshot 2" src="https://github.com/user-attachments/assets/0ada23d1-9cb7-48a3-b05d-f5abf24bd4d2" />
+      </td>
+      <td align="center" width="33%">
+        <img width="100%" alt="MiniAiLive Face SDK Screenshot 3" src="https://github.com/user-attachments/assets/c00e9ab5-9d99-473f-9ca8-c42a804b7e0b" />
+      </td>
+    </tr>
+    <tr>
+      <td align="center" width="33%">
+        <img width="100%" alt="MiniAiLive Face SDK Screenshot 4" src="https://github.com/user-attachments/assets/9cefebfa-ea57-4fb3-8240-bd4d1e1f6169" />
+      </td>
+      <td align="center" width="33%">
+        <img width="100%" alt="Liveness Check with Live Person Result" src="https://github.com/user-attachments/assets/1bcc9182-439e-468f-8fa5-24fee7f4a5e1" />
+      </td>
+      <td align="center" width="33%">
+        <img width="100%" alt="MiniAiLive Face SDK Settings" src="https://github.com/user-attachments/assets/c6be007c-bbb7-42ac-8123-3e7c2a64fe58" />
+      </td>
+    </tr>
+  </table>
+</div>
+
 ## Configuration
 
 The default recognition and liveness settings are:
