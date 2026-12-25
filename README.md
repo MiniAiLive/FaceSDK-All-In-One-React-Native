@@ -109,8 +109,8 @@ src/product.ts
 Clone the repository and install dependencies:
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/MiniAiLive/FaceSDK-All-In-One-React-Native.git
+cd FaceSDK-All-In-One-React-Native
 npm install
 ```
 
